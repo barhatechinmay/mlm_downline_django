@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard - {{ user.username }}</h2>
+<p>Wallet Balance: ₹{{ user.wallet_balance }}</p>
+<p>Rank: {{ user.rank }}</p>
+<p>Total referrals: {{ total_referrals }}</p>
+<h3>Recent Commissions</h3>
+<ul>
+{% for c in commissions %}
+  <li>₹{{ c.amount }} - Level {{ c.level }} - {{ c.created_at }}</li>
+{% empty %}<li>No commissions yet</li>{% endfor %}
+</ul>
+{% endblock %}

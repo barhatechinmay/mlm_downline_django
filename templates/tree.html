@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Downline for {{ node.username }}</h2>
+<p>Wallet: ₹{{ node.wallet_balance }} | Rank: {{ node.rank }}</p>
+
+<ul>
+  {% for lvl1 in tree.children %}
+    <li>
+      <a href="/tree/{{ lvl1.user.username }}/">{{ lvl1.user.username }} (₹{{ lvl1.user.wallet_balance }})</a>
+      {% if lvl1.children %}
+        <ul>
+          {% for lvl2 in lvl1.children %}
+            <li>
+              <a href="/tree/{{ lvl2.user.username }}/">{{ lvl2.user.username }} (₹{{ lvl2.user.wallet_balance }})</a>
+              {% if lvl2.children %}
+                <ul>
+                  {% for lvl3 in lvl2.children %}
+                    <li><a href="/tree/{{ lvl3.user.username }}/">{{ lvl3.user.username }} (₹{{ lvl3.user.wallet_balance }})</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </li>
+  {% empty %}<li>No referrals</li>{% endfor %}
+</ul>
+{% endblock %}

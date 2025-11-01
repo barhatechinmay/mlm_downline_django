@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><title>MLM Demo</title></head><body>
+<nav>
+  <a href="/register/">Register</a> |
+  {% if user.is_authenticated %}
+    <a href="/dashboard/">Dashboard</a> |
+    <a href="/tree/">My Tree</a> |
+    <a href="/logout/">Logout</a>
+  {% else %}
+    <a href="/login/">Login</a>
+  {% endif %}
+</nav>
+<hr/>
+<div>{% block content %}{% endblock %}</div>
+</body></html>
